@@ -1,9 +1,17 @@
 import requests, os, json, re
 import tkinter as tk
 from tkinter import filedialog
-from bs4 import BeautifulSoup  # pip install beautifulsoup4
+from bs4 import BeautifulSoup
 
 TENOR_REGEX = re.compile(r"https?://tenor\.com/view/[^\s]+")
+MEDIA_REGEX = re.compile(
+    r"(https?://[^\s]+?\.(?:"
+    r"png|jpg|jpeg|gif|bmp|webp|avif|heic|heif|"
+    r"mp4|mkv|webm|ogg|mov|avi|flv|wmv|m4v|mpg|mpeg|"
+    r"mp3|wav|flac|aac|m4a|ogg|opus|wma"
+    r"))",
+    re.IGNORECASE
+)
 
 def download_file(url, filepath):
     if os.path.exists(filepath):
@@ -61,6 +69,16 @@ def download_attachments(file_path, download_dir="#quotes"):
             filename = f"{timestamp}-{url_filename}"
             filepath = os.path.join(download_dir, filename)
             download_file(url, filepath)
+
+        embeds = message.get("embeds", [])
+        for embed in embeds:
+            thumbnail_url = embed.get("video", {}).get("url") or embed.get("thumbnail", {}).get("url")
+            if thumbnail_url:
+                url_filename = os.path.basename(thumbnail_url.split("?")[0])
+                filename = f"{timestamp}-{url_filename}"
+                filepath = os.path.join(download_dir, filename)
+                download_file(thumbnail_url, filepath)
+
 
 if __name__ == "__main__":
     root = tk.Tk()

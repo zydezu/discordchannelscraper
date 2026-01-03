@@ -17,6 +17,9 @@ def download_file(url, filepath):
     if os.path.exists(filepath):
         print(f"File already exists: {filepath}")
         return
+    
+    if "youtube.com" in url or "youtu.be" in url:
+        return
 
     try:
         response = requests.get(url, timeout=10)

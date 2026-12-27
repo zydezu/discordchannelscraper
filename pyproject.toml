@@ -1,0 +1,18 @@
+[project]
+name = "discordchannelscraper"
+version = "0.1.0"
+description = "Analyse files produced by DiscordChatExporter"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4",
+    "matplotlib",
+    "pandas",
+    "pillow",
+    "pytesseract",
+    "requests",
+    "seaborn",
+]
+
+[tool.uv]
+package = false
